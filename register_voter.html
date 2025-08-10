@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sajiri Mpiga Kura</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Sajiri Mpiga Kura</h2>
+    <form method="post">
+        <input type="text" name="fullname" placeholder="Jina Kamili" required><br>
+        <input type="date" name="birthdate" required><br>
+        <video id="camera" autoplay playsinline width="200"></video><br>
+        <button type="button" onclick="takePhoto()">Piga Picha</button><br>
+        <canvas id="snapshot" width="200" height="150"></canvas>
+        <input type="hidden" name="photo_data" id="photo_data">
+        <br>
+        <button type="submit">Sajiri</button>
+    </form>
+    <a href="/admin">◀ Rudi Admin</a>
+    <script src="/static/camera.js"></script>
+</body>
+</html>

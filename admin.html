@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Admin Panel</h2>
+    <h3>Ongeza Mgombea</h3>
+    <form action="/add_candidate" method="post" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Jina Kamili" required><br>
+        <input type="text" name="position" placeholder="Nafasi (mfano: Rais)" required><br>
+        <input type="file" name="photo" required><br>
+        <button type="submit">Ongeza</button>
+    </form>
+
+    <h3>Sajiri Mpiga Kura</h3>
+    <a href="/register_voter">▶ Sajiri Mpiga Kura</a>
+
+    <h3>Orodha ya Wagombea</h3>
+    <ul>
+        {% for c in candidates %}
+        <li><b>{{ c.name }}</b> ({{ c.position }}) - {{ c.votes }} kura</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        async function loadResults() {
+            const res = await fetch('/live_results');
+            const data = await res.json();
+            let resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = "";
+            data.forEach(c => {
+                resultsDiv.innerHTML += `<div class='candidate'>
+                    <img src='/static/${c.photo}' width='80'><br>
+                    <b>${c.name}</b> (${c.position}): <b>${c.votes}</b> kura
+                </div>`;
+            });
+        }
+        setInterval(loadResults, 2000);
+        window.onload = loadResults;
+    </script>
+</head>
+<body>
+    <h2>Karibu {{ voter.fullname }}</h2>
+    <h3>Matokeo ya Kura</h3>
+    <div id="results"></div>
+    <p>✅ Umepiga kura tayari. Asante kwa kushiriki.</p>
+</body>
+</html>

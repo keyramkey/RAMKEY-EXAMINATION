@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Voting System</title>
+</head>
+<body>
+    <h2>Piga Kura</h2>
+    <form method="post" action="/vote">
+        <label>Jina Lako:</label>
+        <input type="text" name="name" required><br><br>
+        <label>Chagua Mgombea:</label><br>
+        {% for c in candidates %}
+            <input type="radio" name="candidate" value="{{ c.id }}" required> {{ c.name }} <br>
+        {% endfor %}
+        <br>
+        <button type="submit">Piga Kura</button>
+    </form>
+</body>
+</html>

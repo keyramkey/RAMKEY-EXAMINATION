@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAMKEY VOTING SYSTEM</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1 style="color:white; background:#007BFF; padding:10px; border-radius:6px;">
+    RAMKEY VOTING SYSTEM
+</h1>
+<h3 style="color:#333;">Kura Yako ni Siri Yako</h3>
+
+{% if election %}
+<h2>{{ election.description }}</h2>
+{% endif %}
+
+<!-- ==================== ADMIN LOGIN ==================== -->
+{% if page == 'admin_login' %}
+<h2>Admin Login</h2>
+<form method="post">
+    <input type="password" name="password" placeholder="Admin Password" required><br>
+    <button type="submit">Login</button>
+</form>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+{% elif page == 'admin' %}
+<h2>Admin Panel</h2>
+
+<h3>Andika Maelezo ya Uchaguzi</h3>
+<form method="post" action="/set_description">
+    <textarea name="description" placeholder="Maelezo ya uchaguzi">{{ election.description if election else '' }}</textarea><br>
+    <button type="submit">Hifadhi Maelezo</button>
+</form>
+
+<h3>Ongeza Mgombea</h3>
+<form action="/add_candidate" method="post" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Jina" required><br>
+    <input type="text" name="position" placeholder="Nafasi" required><br>
+    <input type="file" name="photo" required><br>
+    <button type="submit">Ongeza</button>
+</form>
+
+<h3>Sajiri Mpiga Kura</h3>
+<form method="post" action="/register_voter">
+    <input type="text" name="fullname" placeholder="Jina Kamili" required><br>
+    <input type="date" name="birthdate" required><br>
+    <video id="camera" autoplay playsinline width="200"></video><br>
+    <button type="button" onclick="takePhoto()">Piga Picha</button><br>
+    <canvas id="snapshot" width="200" height="150"></canvas>
+    <input type="hidden" name="photo_data" id="photo_data">
+    <button type="submit">Sajiri</button>
+</form>
+
+<h3>Wagombea Waliopo</h3>
+<table border="1" style="margin:auto; background:white; border-collapse:collapse;">
+<tr style="background:#f0f0f0;"><th>Picha</th><th>Jina</th><th>Nafasi</th><th>Vitendo</th></tr>
+{% for c in candidates %}
+<tr>
+<td><img src="/static/{{ c.photo }}" width="50"></td>
+<td>{{ c.name }}</td>
+<td>{{ c.position }}</td>
+<td><a href="/delete_candidate/{{ c.id }}" style="color:red;">Futa</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Wapiga Kura Waliopo</h3>
+<table border="1" style="margin:auto; background:white; border-collapse:collapse;">
+<tr style="background:#f0f0f0;"><th>Picha</th><th>Jina</th><th>Tarehe ya Kuzaliwa</th><th>Token</th><th>Vitendo</th></tr>
+{% for v in voters %}
+<tr>
+<td><img src="/static/{{ v.photo }}" width="50"></td>
+<td>{{ v.fullname }}</td>
+<td>{{ v.birthdate }}</td>
+<td>{{ v.token }}</td>
+<td><a href="/delete_voter/{{ v.id }}" style="color:red;">Futa</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- ==================== VOTER LOGIN ==================== -->
+{% elif page == 'login' %}
+<h2>Login Mpiga Kura</h2>
+<form method="post">
+    <input type="text" name="token" placeholder="Token" required><br>
+    <input type="date" name="birthdate" required><br>
+    <button type="submit">Ingia</button>
+</form>
+
+<!-- ==================== VOTE ==================== -->
+{% elif page == 'vote' %}
+<h2>Piga Kura</h2>
+<h3>Karibu {{ voter.fullname }}</h3>
+<form method="post">
+{% for c in candidates %}
+<div class="candidate">
+    <img src="/static/{{ c.photo }}" width="100"><br>
+    <b>{{ c.name }}</b><br>
+    <small>{{ c.position }}</small><br>
+    <input type="radio" name="candidate" value="{{ c.id }}" required><br>
+</div>
+{% endfor %}
+<br><button type="submit">Tuma Kura</button>
+</form>
+
+<!-- ==================== RESULTS ==================== -->
+{% elif page == 'results' %}
+<h2>Matokeo ya Kura</h2>
+{% for c in candidates %}
+<div class="candidate">
+    <img src="/static/{{ c.photo }}" width="80"><br>
+    <b>{{ c.name }}</b> ({{ c.position }}) : <b>{{ c.votes }}</b> kura
+</div>
+{% endfor %}
+{% endif %}
+
+<script src="/static/camera.js"></script>
+</body>
+</html>

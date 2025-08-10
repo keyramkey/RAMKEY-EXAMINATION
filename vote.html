@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Piga Kura</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Piga Kura</h2>
+    <h3>Karibu, {{ voter.fullname }}</h3>
+    <form method="post">
+        {% for c in candidates %}
+            <div class="candidate">
+                <img src="/static/{{ c.photo }}" width="100"><br>
+                <b>{{ c.name }}</b><br>
+                <small>{{ c.position }}</small><br>
+                <input type="radio" name="candidate" value="{{ c.id }}" required><br><br>
+            </div>
+        {% endfor %}
+        <button type="submit">Tuma Kura</button>
+    </form>
+</body>
+</html>

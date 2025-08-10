@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matokeo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Matokeo ya Kura</h2>
+    <ul>
+        {% for c in candidates %}
+            <li><img src="/static/{{ c.photo }}" width="80"> {{ c.name }} ({{ c.position }}) : <b>{{ c.votes }}</b> kura</li>
+        {% endfor %}
+    </ul>
+    <a href="/">◀ Rudi Kwenye Login</a>
+</body>
+</html>
